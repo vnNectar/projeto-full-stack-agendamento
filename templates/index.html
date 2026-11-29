@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agende seu horário na nossa barbearia.">
+    <title>Barbearia | Agende seu horário</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cliente.css') }}">
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="logo">BARBER<span>SHOP</span></div>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#agendamento">Agendamento</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-conteudo">
+                <p class="subtitulo">ESTILO • QUALIDADE • TRADIÇÃO</p>
+                <h1>Seu estilo começa<br>com um bom <span>corte.</span></h1>
+                <p class="descricao">
+                    Cuide do seu visual com profissionais especializados.
+                    Escolha seu serviço e agende seu horário.
+                </p>
+                <a href="#agendamento" class="botao-principal">
+                    AGENDAR HORÁRIO
+                </a>
+            </div>
+        </section>
+
+        <section class="secao-servicos" id="servicos">
+            <p class="subtitulo">O QUE OFERECEMOS</p>
+            <h2>Nossos <span>serviços</span></h2>
+            <p class="texto-secao">
+                Escolha o serviço ideal para renovar seu visual.
+            </p>
+
+            <div id="lista-servicos" class="lista-servicos">
+                <p>Carregando serviços...</p>
+            </div>
+        </section>
+
+        <section class="secao-agendamento" id="agendamento">
+            <p class="subtitulo">RESERVE SEU MOMENTO</p>
+            <h2>Faça seu <span>agendamento</span></h2>
+            <p class="texto-secao">
+                Preencha os dados e escolha o melhor horário para você.
+            </p>
+
+            <form id="form-agendamento">
+
+                <div class="campo">
+                    <label for="nome">Seu nome</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Digite seu nome completo"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="telefone">Telefone</label>
+                    <input
+                        type="tel"
+                        id="telefone"
+                        name="telefone"
+                        placeholder="(21) 99999-9999"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="servico">Escolha o serviço</label>
+                    <select id="servico" name="servico_id" required>
+                        <option value="">Carregando serviços...</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="data">Escolha a data</label>
+                    <input
+                        type="date"
+                        id="data"
+                        name="data"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label>Horários disponíveis</label>
+                    <div id="lista-horarios" class="lista-horarios">
+                        <p>Selecione o serviço e a data.</p>
+                    </div>
+                    <input type="hidden" id="hora" name="hora" required>
+                </div>
+
+                <button type="submit" class="botao-principal">
+                    CONFIRMAR AGENDAMENTO
+                </button>
+
+                <p id="mensagem" class="mensagem" role="status"></p>
+
+            </form>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="logo">BARBER<span>SHOP</span></div>
+        <p>Estilo e tradição em cada detalhe.</p>
+        <p>© 2026 Barbearia. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/cliente.js') }}"></script>
+</body>
+</html>

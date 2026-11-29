@@ -5,7 +5,7 @@ from pathlib import Path
 from datetime import datetime, timedelta
 from functools import wraps
 
-from flask import Flask, jsonify, request, session
+from flask import Flask, jsonify, request, session, render_template
 from flask_session import Session
 from werkzeug.security import check_password_hash
 
@@ -61,10 +61,7 @@ def login_obrigatorio(func):
 # Página inicial
 @app.route("/")
 def inicio():
-    return jsonify({
-        "mensagem": "Sistema de Agendamento da Barbearia",
-        "status": "servidor funcionando"
-    })
+    return render_template("index.html")
 
 
 # Listar serviços disponíveis
