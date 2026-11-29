@@ -1,0 +1,7 @@
+﻿secret.key
+flask_session/
+cookies.txt
+venv/
+__pycache__/
+*.pyc
+barbearia.db
