@@ -1,0 +1,554 @@
+
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #101010;
+    color: #ffffff;
+}
+
+:root {
+    --dourado: #c9a44c;
+    --preto: #101010;
+    --cinza: #1c1c1c;
+}
+
+/* CABEÇALHO */
+.cabecalho {
+    width: 100%;
+    min-height: 80px;
+    padding: 20px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #080808;
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span,
+.hero h1 span,
+h2 span {
+    color: var(--dourado);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--dourado);
+}
+
+/* APRESENTAÇÃO */
+.hero {
+    min-height: 540px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, #080808 10%, rgba(8,8,8,.85) 55%, rgba(8,8,8,.45)),
+        url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1800&q=80");
+    background-position: center;
+    background-size: cover;
+}
+
+.hero-conteudo {
+    max-width: 650px;
+}
+
+.subtitulo {
+    color: var(--dourado);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.descricao,
+.texto-secao {
+    color: #b8b8b8;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* BOTÕES */
+.botao-principal {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 16px 28px;
+    border: none;
+    border-radius: 4px;
+    background: var(--dourado);
+    color: #111111;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-principal:hover {
+    background: #e2bd69;
+    transform: translateY(-3px);
+}
+
+/* SEÇÕES */
+.secao-servicos,
+.secao-agendamento {
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.secao-servicos h2,
+.secao-agendamento h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.texto-secao {
+    margin-bottom: 40px;
+}
+
+/* SERVIÇOS */
+.lista-servicos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.card-servico {
+    background: var(--cinza);
+    padding: 30px 22px;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.card-servico:hover {
+    border-color: var(--dourado);
+    transform: translateY(-5px);
+}
+
+.card-servico h3 {
+    color: var(--dourado);
+    margin-bottom: 15px;
+}
+
+.card-servico p {
+    color: #b8b8b8;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.preco-servico {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* AGENDAMENTO */
+.secao-agendamento {
+    background: #171717;
+}
+
+#form-agendamento {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    background: #101010;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.campo {
+    margin-bottom: 24px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--dourado);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 15px;
+    background: #202020;
+    color: #ffffff;
+    border: 1px solid #3a3a3a;
+    border-radius: 5px;
+    outline: none;
+    font-size: 15px;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: var(--dourado);
+}
+
+.campo input[type="date"] {
+    color-scheme: dark;
+}
+
+
+/* HORÁRIOS DISPONÍVEIS */
+
+#lista-horarios {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px;
+    color: #aaaaaa;
+}
+
+.botao-horario {
+    padding: 12px 17px;
+    background: #252525;
+    color: #ffffff;
+    border: 1px solid #444444;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-horario:hover,
+.botao-horario.selecionado {
+    background: var(--dourado);
+    color: #111111;
+    border-color: var(--dourado);
+}
+
+.botao-horario:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+#form-agendamento .botao-principal {
+    width: 100%;
+}
+
+.mensagem {
+    margin-top: 20px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* RODAPÉ */
+.rodape {
+    padding: 40px 20px;
+    text-align: center;
+    background: #080808;
+    border-top: 1px solid #292929;
+}
+
+.rodape p {
+    color: #999999;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    .cabecalho {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 70px 7%;
+    }
+
+    .secao-servicos,
+    .secao-agendamento {
+        padding: 65px 6%;
+    }
+
+    .secao-servicos h2,
+    .secao-agendamento h2 {
+        font-size: 29px;
+    }
+
+    #form-agendamento {
+        padding: 22px;
+    }
+}
+
+/* ==========================================
+   REFINAMENTO DOS CARDS DE SERVIÇOS
+========================================== */
+
+.card-servico {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #202020, #151515);
+    padding: 35px 25px;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    text-align: left;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-servico::before {
+    content: "";
+    display: block;
+    width: 45px;
+    height: 3px;
+    background: var(--dourado);
+    margin-bottom: 22px;
+}
+
+.card-servico:hover {
+    border-color: var(--dourado);
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.card-servico h3 {
+    color: #ffffff;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.card-servico p {
+    color: var(--dourado);
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+/* ==========================================
+   REFINAMENTO DO FORMULÁRIO
+========================================== */
+
+#form-agendamento {
+    background: linear-gradient(145deg, #191919, #101010);
+    border: 1px solid #383838;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.campo {
+    margin-bottom: 26px;
+}
+
+.campo label {
+    letter-spacing: 0.5px;
+}
+
+.campo input,
+.campo select {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: var(--dourado);
+    box-shadow: 0 0 0 3px rgba(201, 164, 76, 0.12);
+}
+
+.campo input::placeholder {
+    color: #777777;
+}
+
+/* BOTÃO DE CONFIRMAR */
+
+#form-agendamento .botao-principal {
+    padding: 17px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#form-agendamento .botao-principal:hover {
+    box-shadow: 0 5px 20px rgba(201, 164, 76, 0.2);
+    transform: translateY(-2px);
+}
+
+/* MENSAGEM DO FORMULÁRIO */
+
+.mensagem {
+    font-size: 14px;
+    color: var(--dourado);
+}
+
+/* ==========================================
+   REFINAMENTO DO CABEÇALHO
+========================================== */
+
+.cabecalho {
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    transition: opacity 0.3s ease;
+}
+
+.logo:hover {
+    opacity: 0.85;
+}
+
+nav a {
+    position: relative;
+    padding-bottom: 5px;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--dourado);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+
+/* ==========================================
+   REFINAMENTO DA SEÇÃO INICIAL
+========================================== */
+
+.hero {
+    position: relative;
+}
+
+.hero-conteudo {
+    animation: entradaHero 0.8s ease;
+}
+
+.hero h1 {
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.35);
+}
+
+.hero .descricao {
+    max-width: 580px;
+}
+
+@keyframes entradaHero {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   AJUSTES RESPONSIVOS COMPLEMENTARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    /* CABEÇALHO */
+    .logo {
+        font-size: 22px;
+        text-align: center;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    /* APRESENTAÇÃO */
+    .hero-conteudo {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: clamp(34px, 9vw, 45px);
+    }
+
+    .hero .descricao {
+        font-size: 14px;
+    }
+
+    /* CARDS DE SERVIÇOS */
+    .lista-servicos {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .card-servico {
+        padding: 28px 22px;
+    }
+
+    /* HORÁRIOS */
+    #lista-horarios {
+        justify-content: center;
+    }
+
+    .botao-horario {
+        flex: 1 1 85px;
+        text-align: center;
+        min-width: 85px;
+    }
+
+    /* FORMULÁRIO */
+    #form-agendamento {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .campo input,
+    .campo select {
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    /* BOTÃO */
+    #form-agendamento .botao-principal {
+        padding: 16px 12px;
+    }
+}
+
