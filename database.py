@@ -52,10 +52,15 @@ def cadastrar_servicos_teste():
                 (nome, descricao, preco, duracao)
             )
 
+    conexao.execute(
+        "UPDATE servicos SET ativo = 0 WHERE nome = ?",
+        ("Serviço de teste",)
+    )
+
     conexao.commit()
     conexao.close()
 
-    print("Serviços de teste cadastrados!")
+    print("Serviços cadastrados e serviço de teste desativado!")
 
 
 if __name__ == "__main__":
