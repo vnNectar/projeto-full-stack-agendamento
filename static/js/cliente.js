@@ -1,6 +1,3 @@
-// ==========================================
-// ELEMENTOS DA PÁGINA
-// ==========================================
 
 const listaServicos = document.getElementById('lista-servicos');
 const selectServico = document.getElementById('servico');
@@ -11,10 +8,9 @@ const formulario = document.getElementById('form-agendamento');
 const mensagem = document.getElementById('mensagem');
 const campoNome = document.getElementById('nome');
 const campoTelefone = document.getElementById('telefone');
-// Controlar consultas de horários
+
 let identificadorConsultaHorarios = 0;
 
-// Impedir seleção de datas anteriores ao dia atual
 function obterDataAtual() {
     const hoje = new Date();
     const ano = hoje.getFullYear();
@@ -25,10 +21,7 @@ function obterDataAtual() {
 }
 
 campoData.min = obterDataAtual();
-
-// ==========================================
-// BUSCAR SERVIÇOS NA API
-// ==========================================
+campoData.max = '2027-12-31';
 
 async function carregarServicos() {
     try {
@@ -48,7 +41,6 @@ async function carregarServicos() {
         selectServico.innerHTML = '<option value="">Selecione um serviço</option>';
 
         servicos.forEach(servico => {
-            // Mostrar serviço na seção de serviços
             const card = document.createElement('div');
             card.classList.add('card-servico');
 
@@ -59,7 +51,6 @@ async function carregarServicos() {
 
             listaServicos.appendChild(card);
 
-            // Adicionar serviço ao campo de seleção
             const option = document.createElement('option');
             option.value = servico.id;
             option.textContent = `${servico.nome} - R$ ${Number(servico.preco).toFixed(2).replace('.', ',')}`;
@@ -75,11 +66,7 @@ async function carregarServicos() {
     }
 }
 
-// Carregar serviços assim que a página abrir
 carregarServicos();
-// ==========================================
-// BUSCAR HORÁRIOS DISPONÍVEIS
-// ==========================================
 
 async function carregarHorarios() {
     const identificadorAtual = ++identificadorConsultaHorarios;
@@ -87,10 +74,8 @@ async function carregarHorarios() {
     const servicoId = selectServico.value;
     const dataSelecionada = campoData.value;
 
-    // Limpar horário selecionado anteriormente
     campoHora.value = '';
 
-    // Verificar se serviço e data foram selecionados
     if (!servicoId || !dataSelecionada) {
         listaHorarios.innerHTML = '<p>Selecione o serviço e a data.</p>';
         return;
@@ -107,16 +92,15 @@ async function carregarHorarios() {
             throw new Error('Erro ao buscar horários.');
         }
 
-    const dados = await resposta.json();
+        const dados = await resposta.json();
 
-// Ignorar resposta de uma consulta antiga
-if (identificadorAtual !== identificadorConsultaHorarios) {
-    return;
-}
+        if (identificadorAtual !== identificadorConsultaHorarios) {
+            return;
+        }
 
-const horarios = Array.isArray(dados)
-    ? dados
-    : dados.horarios_disponiveis || dados.horarios;
+        const horarios = Array.isArray(dados)
+            ? dados
+            : dados.horarios_disponiveis || dados.horarios;
 
         listaHorarios.innerHTML = '';
 
@@ -135,11 +119,9 @@ const horarios = Array.isArray(dados)
                 : horario.hora;
 
             botao.addEventListener('click', () => {
-                // Remover seleção dos outros horários
                 document.querySelectorAll('.botao-horario')
                     .forEach(botao => botao.classList.remove('selecionado'));
 
-                // Selecionar horário clicado
                 botao.classList.add('selecionado');
                 campoHora.value = botao.textContent;
 
@@ -149,24 +131,18 @@ const horarios = Array.isArray(dados)
             listaHorarios.appendChild(botao);
         });
 
-} catch (erro) {
-    // Ignorar erros de consultas que já foram substituídas
-    if (identificadorAtual !== identificadorConsultaHorarios) {
-        return;
+    } catch (erro) {
+        if (identificadorAtual !== identificadorConsultaHorarios) {
+            return;
+        }
+
+        console.error(erro);
+        listaHorarios.innerHTML = '<p>Erro ao carregar horários.</p>';
     }
-
-    console.error(erro);
-    listaHorarios.innerHTML = '<p>Erro ao carregar horários.</p>';
-}
 }
 
-// Recarregar horários quando serviço ou data mudar
 selectServico.addEventListener('change', carregarHorarios);
 campoData.addEventListener('change', carregarHorarios);
-
-// ==========================================
-// ENVIAR AGENDAMENTO PARA A API
-// ==========================================
 
 formulario.addEventListener('submit', async (evento) => {
     evento.preventDefault();
@@ -177,18 +153,15 @@ formulario.addEventListener('submit', async (evento) => {
     const dataSelecionada = campoData.value;
     const horaSelecionada = campoHora.value;
 
-    // Verificar se todos os campos foram preenchidos
     if (!nome || !telefone || !servicoId || !dataSelecionada || !horaSelecionada) {
         mensagem.textContent = 'Preencha todos os campos e selecione um horário.';
         return;
     }
 
-// Verificar se a data não está no passado
-if (dataSelecionada < obterDataAtual()) {
-    mensagem.textContent = 'Escolha uma data válida, a partir de hoje.';
-    return;
-}
-
+    if (dataSelecionada < obterDataAtual() || dataSelecionada > '2027-12-31') {
+        mensagem.textContent = 'Escolha uma data entre hoje e 31/12/2027.';
+        return;
+    }
 
     mensagem.textContent = 'Enviando agendamento...';
 
@@ -215,11 +188,12 @@ if (dataSelecionada < obterDataAtual()) {
 
         mensagem.textContent = dados.mensagem || 'Agendamento realizado com sucesso!';
 
-        // Limpar formulário após o agendamento
         formulario.reset();
         campoHora.value = '';
 
-        // Atualizar horários disponíveis
+        campoData.min = obterDataAtual();
+        campoData.max = '2027-12-31';
+
         listaHorarios.innerHTML = '<p>Selecione o serviço e a data.</p>';
 
     } catch (erro) {
@@ -228,7 +202,6 @@ if (dataSelecionada < obterDataAtual()) {
     }
 });
 
-// FORMATAR TELEFONE AUTOMATICAMENTE
 campoTelefone.addEventListener('input', () => {
     let numeros = campoTelefone.value.replace(/\D/g, '').slice(0, 11);
 

@@ -12,6 +12,9 @@ from werkzeug.security import check_password_hash
 from database import inicializar_banco, conectar
 
 
+DATA_MAXIMA_AGENDAMENTO = datetime(2027, 12, 31).date()
+
+
 # Caminho principal do projeto
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -441,6 +444,11 @@ def consultar_horarios():
             "erro": "Não é possível consultar datas passadas."
         }), 400
 
+    if data_obj.date() > DATA_MAXIMA_AGENDAMENTO:
+        return jsonify({
+            "erro": "Não é possível consultar datas posteriores a 31/12/2027."
+        }), 400
+
     conexao = conectar()
 
     try:
@@ -550,6 +558,11 @@ def cadastrar_agendamento():
     except (ValueError, TypeError):
         return jsonify({
             "erro": "Serviço, data ou horário inválido."
+        }), 400
+
+    if data_hora.date() > DATA_MAXIMA_AGENDAMENTO:
+        return jsonify({
+            "erro": "Não é possível agendar após 31/12/2027."
         }), 400
 
     if data_hora <= datetime.now():
