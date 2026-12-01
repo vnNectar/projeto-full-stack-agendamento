@@ -664,6 +664,15 @@ def cadastrar_agendamento():
     finally:
         conexao.close()
 
+# Páginas administrativas - Matheus
 
+@app.route("/login")
+def pagina_login():
+    return render_template("login.html")
+
+
+@app.route("/admin")
+def pagina_admin():
+    return render_template("admin.html")
 if __name__ == "__main__":
     app.run(debug=True)
